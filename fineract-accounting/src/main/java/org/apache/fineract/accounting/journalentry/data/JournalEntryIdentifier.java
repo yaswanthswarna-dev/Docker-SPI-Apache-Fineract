@@ -25,17 +25,14 @@ public class JournalEntryIdentifier {
 
     private String entityId;
 
-    // TODO - Rename variable to commandId or taskId or something that shows
-    // this is the id of a command in a table/queue for processing.
-    @SuppressWarnings("unused")
-    private Long makerCheckerId;
+    private Long commandId;
 
-    public static JournalEntryIdentifier makerChecker(final Long makerCheckerId) {
-        return new JournalEntryIdentifier(null, makerCheckerId);
+    public static JournalEntryIdentifier command(final Long commandId) {
+        return new JournalEntryIdentifier(null, commandId);
     }
 
-    public static JournalEntryIdentifier makerChecker(final String resourceId, final Long makerCheckerId) {
-        return new JournalEntryIdentifier(resourceId, makerCheckerId);
+    public static JournalEntryIdentifier command(final String resourceId, final Long commandId) {
+        return new JournalEntryIdentifier(resourceId, commandId);
     }
 
     public JournalEntryIdentifier() {
@@ -46,9 +43,9 @@ public class JournalEntryIdentifier {
         this.entityId = entityId;
     }
 
-    private JournalEntryIdentifier(final String entityId, final Long makerCheckerId) {
+    private JournalEntryIdentifier(final String entityId, final Long commandId) {
         this.entityId = entityId;
-        this.makerCheckerId = makerCheckerId;
+        this.commandId = commandId;
     }
 
     public String getEntityId() {
@@ -57,5 +54,13 @@ public class JournalEntryIdentifier {
 
     public void setEntityId(final String entityId) {
         this.entityId = entityId;
+    }
+
+    public Long getCommandId() {
+        return this.commandId;
+    }
+
+    public void setCommandId(final Long commandId) {
+        this.commandId = commandId;
     }
 }
